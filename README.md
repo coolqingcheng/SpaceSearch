@@ -1,9 +1,9 @@
 # SpaceSearch
 
-Windows 上的 macOS Spotlight / Raycast 风格快速启动与文件搜索工具。按 `Alt + Space` 随时唤起悬浮搜索框，毫秒级模糊检索传统桌面应用、Microsoft Store / MSIX 应用（如 ChatGPT、终端、计算器等）以及通过 [Everything](https://www.voidtools.com/) 检索全盘本地文件。
+Windows 上的 **原生编译、极低内存占用** macOS Spotlight 风格快速启动与全盘文件搜索工具。不同于基于 Electron / Chromium / WebView 的桌面启动器，SpaceSearch 采用 **C# / .NET 10 NativeAOT** 直接编译为原生机器码，常驻后台几乎零负担、按 `Alt + Space` 毫秒级即刻响应，同时支持检索传统桌面应用、Microsoft Store / MSIX 应用（如 ChatGPT、终端、计算器等）以及通过 [Everything](https://www.voidtools.com/) 检索全盘本地文件。
 
-* **技术栈**：C# / .NET 10 / [Avalonia](https://avaloniaui.net/) 12
-* **极致轻量**：NativeAOT 原生编译，启动快、内存占用低，免安装 .NET 运行时
+* **真正原生，非 Electron**：基于 C# / .NET 10 NativeAOT + [Avalonia](https://avaloniaui.net/) 12 编译为原生可执行文件，不捆绑 Chromium 内核与 Node.js 运行时，**超低内存占用、瞬时冷启动、安装包仅 ~13 MB**
+* **免运行时依赖**：单目录自包含原生程序，免安装 .NET 运行时，支持免管理员权限安装
 * **中文友好**：全拼、拼音首字母简写、多音字与中英文混合模糊匹配
 * **精致视觉**：扁平暖橙图标、内置 6 套深/浅主题实时预览切换、窗口自由拖拽
 * **自动更新**：内置基于 GitHub Releases 的安全自动更新（支持 SHA-256 校验与免 UAC 静默升级）
