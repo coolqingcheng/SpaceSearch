@@ -1,0 +1,635 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SpaceSearch.App.ViewModels"
+        x:Class="SpaceSearch.App.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="SpaceSearch 设置"
+        Icon="avares://SpaceSearch/Assets/SpaceSearch.ico"
+        Width="536"
+        Height="640"
+        MinHeight="520"
+        MaxHeight="720"
+        CanResize="False"
+        CanMaximize="False"
+        CanMinimize="False"
+        ShowInTaskbar="True"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="38"
+        Background="{DynamicResource SettingsBackgroundBrush}">
+
+  <Window.Styles>
+    <!-- Card container -->
+    <Style Selector="Border.settings-card">
+      <Setter Property="Background" Value="{DynamicResource SurfaceCardBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SurfaceCardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+    </Style>
+
+    <!-- Theme swatch card -->
+    <Style Selector="Border.theme-card">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SurfaceCardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1.5" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="8,8,8,7" />
+      <Setter Property="Margin" Value="4" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+          <BrushTransition Property="Background" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.theme-card:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchWellHoverBorderBrush}" />
+    </Style>
+    <Style Selector="Border.theme-card.selected">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+
+    <!-- Hotkey box states -->
+    <Style Selector="Border.hotkey-display">
+      <Setter Property="Background" Value="{DynamicResource SearchWellBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchWellBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+          <BrushTransition Property="Background" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.hotkey-display:pointerover">
+      <Setter Property="Background" Value="{DynamicResource SearchWellHoverBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchWellHoverBorderBrush}" />
+    </Style>
+    <Style Selector="Border.hotkey-display.capturing">
+      <Setter Property="Background" Value="{DynamicResource SearchWellFocusedBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchWellFocusedBorderBrush}" />
+    </Style>
+    <Style Selector="Border.hotkey-display TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Border.hotkey-display.capturing TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+
+    <!-- Status pill states -->
+    <Style Selector="Border.status-pill">
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="8,3" />
+      <Setter Property="Background" Value="{DynamicResource StatusWarnSoftBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.status-pill Ellipse.status-dot">
+      <Setter Property="Fill" Value="{DynamicResource StatusWarnBrush}" />
+    </Style>
+    <Style Selector="Border.status-pill TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource StatusWarnBrush}" />
+    </Style>
+    <Style Selector="Border.status-pill.ok">
+      <Setter Property="Background" Value="{DynamicResource StatusOkSoftBrush}" />
+    </Style>
+    <Style Selector="Border.status-pill.ok Ellipse.status-dot">
+      <Setter Property="Fill" Value="{DynamicResource StatusOkBrush}" />
+    </Style>
+    <Style Selector="Border.status-pill.ok TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource StatusOkBrush}" />
+    </Style>
+    <Style Selector="Border.status-pill.err">
+      <Setter Property="Background" Value="{DynamicResource StatusErrorSoftBrush}" />
+    </Style>
+    <Style Selector="Border.status-pill.err Ellipse.status-dot">
+      <Setter Property="Fill" Value="{DynamicResource StatusErrorBrush}" />
+    </Style>
+    <Style Selector="Border.status-pill.err TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource StatusErrorBrush}" />
+    </Style>
+
+    <!-- Test feedback strip -->
+    <Style Selector="Border.test-banner">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="10,7" />
+    </Style>
+    <Style Selector="Border.test-banner TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Border.test-banner.success">
+      <Setter Property="Background" Value="{DynamicResource StatusOkSoftBrush}" />
+    </Style>
+    <Style Selector="Border.test-banner.success TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource StatusOkBrush}" />
+    </Style>
+    <Style Selector="Border.test-banner.failed">
+      <Setter Property="Background" Value="{DynamicResource StatusErrorSoftBrush}" />
+    </Style>
+    <Style Selector="Border.test-banner.failed TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource StatusErrorBrush}" />
+    </Style>
+
+    <!-- Update status text highlight -->
+    <Style Selector="TextBlock.update-status">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.update-status.available">
+      <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}" />
+      <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="TextBlock.update-status.error">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}" />
+    </Style>
+
+    <!-- Compact fluent ToggleSwitch without redundant On/Off text -->
+    <Style Selector="ToggleSwitch.setting-toggle">
+      <Setter Property="OnContent" Value="" />
+      <Setter Property="OffContent" Value="" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="12,0,0,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <!-- Slim ScrollBar for settings content -->
+    <Style Selector="ScrollViewer#SettingsScroll ScrollBar:vertical">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="MinWidth" Value="6" />
+      <Setter Property="Margin" Value="0,4,3,4" />
+    </Style>
+    <Style Selector="ScrollViewer#SettingsScroll ScrollBar /template/ Thumb">
+      <Setter Property="Background" Value="{DynamicResource ScrollThumbBrush}" />
+      <Setter Property="CornerRadius" Value="3" />
+    </Style>
+    <Style Selector="ScrollViewer#SettingsScroll ScrollBar /template/ Thumb:pointerover">
+      <Setter Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="34,Auto,*,Auto">
+    <!-- Draggable title bar hit area matching the native extended chrome -->
+    <Grid Grid.Row="0"
+          Background="Transparent"
+          PointerPressed="OnTitleBarPointerPressed" />
+
+    <!-- Pinned Page Header -->
+    <Grid Grid.Row="1" Margin="22,4,22,12" ColumnDefinitions="Auto,*,Auto">
+      <Image Grid.Column="0"
+             Source="avares://SpaceSearch/Assets/SpaceSearch-logo.png"
+             Width="38"
+             Height="38"
+             Stretch="Uniform"
+             VerticalAlignment="Center"
+             Margin="0,0,12,0" />
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+        <TextBlock Text="偏好设置"
+                   FontSize="18"
+                   FontWeight="Medium"
+                   Foreground="{DynamicResource TextPrimaryBrush}" />
+        <TextBlock Text="快捷键、内置外观主题、检索行为与自动更新"
+                   FontSize="12"
+                   Foreground="{DynamicResource TextSecondaryBrush}" />
+      </StackPanel>
+      <Border Grid.Column="2"
+              Background="{DynamicResource BadgeBackgroundBrush}"
+              BorderBrush="{DynamicResource BadgeBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="8"
+              Padding="8,3"
+              VerticalAlignment="Center">
+        <TextBlock Text="{Binding CurrentVersionText}"
+                   FontFamily="{StaticResource MonoFontFamily}"
+                   FontSize="11"
+                   FontWeight="Medium"
+                   Foreground="{DynamicResource TextSecondaryBrush}" />
+      </Border>
+    </Grid>
+
+    <!-- Scrollable settings body (fits cleanly on 150% DPI laptop screens without clipping footer) -->
+    <ScrollViewer Grid.Row="2"
+                  Name="SettingsScroll"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="22,0,22,10" Spacing="13">
+        <!-- Global Hotkey card -->
+        <Border Classes="settings-card" Padding="15">
+          <StackPanel Spacing="11">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Path Data="M4,6 H20 A2,2 0 0,1 22,8 V16 A2,2 0 0,1 20,18 H4 A2,2 0 0,1 2,16 V8 A2,2 0 0,1 4,6 Z M6,10 H7 M10,10 H11 M14,10 H15 M18,10 H18.1 M7,14 H17"
+                      Width="16"
+                      Height="16"
+                      Stretch="Uniform"
+                      Stroke="{DynamicResource AccentBrush}"
+                      StrokeThickness="1.8"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="全局快捷键"
+                           FontSize="13.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+
+              <Border Grid.Column="1"
+                      Classes="status-pill"
+                      Classes.ok="{Binding IsHotkeyRegistered}"
+                      Classes.err="{Binding !IsHotkeyRegistered}">
+                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                  <Ellipse Classes="status-dot" Width="6" Height="6" VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding HotkeyBadgeText}" FontSize="11" FontWeight="Medium" />
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto,Auto">
+              <Border Grid.Column="0"
+                      Classes="hotkey-display"
+                      Classes.capturing="{Binding IsCapturing}">
+                <TextBlock Text="{Binding HotkeyDisplay}"
+                           FontFamily="{StaticResource MonoFontFamily}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+              </Border>
+
+              <Button Grid.Column="1"
+                      Classes="secondary"
+                      Margin="10,0,0,0"
+                      MinWidth="66"
+                      HorizontalContentAlignment="Center"
+                      Content="{Binding CaptureButtonText}"
+                      Click="OnCaptureClick" />
+
+              <Button Grid.Column="2"
+                      Classes="secondary"
+                      Margin="8,0,0,0"
+                      MinWidth="66"
+                      HorizontalContentAlignment="Center"
+                      Content="测试"
+                      Click="OnTestClick" />
+            </Grid>
+
+            <TextBlock Text="直接按下想要的组合键即可录入（如 Alt+Space、Ctrl+Shift+Space），按 Esc 取消"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       IsVisible="{Binding IsCapturing}" />
+
+            <Border Classes="test-banner"
+                    Classes.success="{Binding IsTestSuccess}"
+                    Classes.failed="{Binding IsTestFailed}"
+                    IsVisible="{Binding HasTestMessage}">
+              <TextBlock Text="{Binding TestMessage}"
+                         FontSize="12"
+                         FontWeight="Medium"
+                         TextWrapping="Wrap" />
+            </Border>
+
+            <Border Background="{DynamicResource ErrorBackgroundBrush}"
+                    BorderBrush="{DynamicResource ErrorBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="10,8"
+                    IsVisible="{Binding HasHotkeyError}">
+              <TextBlock Text="{Binding HotkeyError}"
+                         FontSize="12"
+                         Foreground="{DynamicResource ErrorTextBrush}"
+                         TextWrapping="Wrap" />
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- Built-in Appearance Theme selector card -->
+        <Border Classes="settings-card" Padding="15,13,15,12">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Path Data="M12,3 A9,9 0 1,0 12,21 C13.6,21 14.5,19.9 14.5,18.7 C14.5,18.1 14.2,17.6 13.9,17.2 C13.5,16.8 13.3,16.3 13.3,15.8 C13.3,14.8 14.1,14 15.1,14 H17 A4,4 0 0,0 21,10 C21,6.1 17,3 12,3 Z"
+                      Width="15"
+                      Height="15"
+                      Stretch="Uniform"
+                      Stroke="{DynamicResource AccentBrush}"
+                      StrokeThickness="1.8"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="外观主题"
+                           FontSize="13.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Grid.Column="1"
+                         Text="点击卡片实时预览"
+                         FontSize="11"
+                         Foreground="{DynamicResource TextMutedBrush}"
+                         VerticalAlignment="Center" />
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding Themes}" Margin="-4,0,-4,0">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="3" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ThemeOptionViewModel">
+                  <Border Classes="theme-card"
+                          Classes.selected="{Binding IsSelected}"
+                          PointerPressed="OnThemeCardPressed">
+                    <StackPanel Spacing="7">
+                      <Border Height="34"
+                              CornerRadius="7"
+                              Background="{Binding PreviewPanelBrush}"
+                              BorderBrush="{Binding PreviewBorderBrush}"
+                              BorderThickness="1"
+                              Padding="6,5">
+                        <StackPanel Spacing="4">
+                          <Border Height="10"
+                                  CornerRadius="3.5"
+                                  Background="{Binding PreviewInputBrush}"
+                                  BorderBrush="{Binding PreviewAccentBrush}"
+                                  BorderThickness="1" />
+                          <Border Height="8"
+                                  CornerRadius="3"
+                                  Background="{Binding PreviewRowBrush}"
+                                  Padding="3,2">
+                            <Border Width="3"
+                                    CornerRadius="1.5"
+                                    Background="{Binding PreviewAccentBrush}"
+                                    HorizontalAlignment="Left" />
+                          </Border>
+                        </StackPanel>
+                      </Border>
+
+                      <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="0">
+                          <TextBlock Text="{Binding Name}"
+                                     FontSize="12"
+                                     FontWeight="Medium"
+                                     Foreground="{DynamicResource TextPrimaryBrush}" />
+                          <TextBlock Text="{Binding ModeLabel}"
+                                     FontSize="10"
+                                     Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+
+                        <Panel Grid.Column="1" VerticalAlignment="Center">
+                          <Ellipse Width="10"
+                                   Height="10"
+                                   Fill="{Binding PreviewAccentBrush}"
+                                   IsVisible="{Binding !IsSelected}" />
+                          <Border Width="16"
+                                  Height="16"
+                                  CornerRadius="8"
+                                  Background="{Binding PreviewAccentBrush}"
+                                  IsVisible="{Binding IsSelected}">
+                            <Path Data="M4.5,8.5 L7,11 L11.8,5.5"
+                                  Width="10"
+                                  Height="10"
+                                  Stretch="Uniform"
+                                  Stroke="#FFFFFFFF"
+                                  StrokeThickness="2"
+                                  StrokeLineCap="Round"
+                                  StrokeJoin="Round"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                          </Border>
+                        </Panel>
+                      </Grid>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <!-- General & Search preferences card -->
+        <Border Classes="settings-card">
+          <StackPanel>
+            <Grid ColumnDefinitions="*,Auto" Margin="16,11">
+              <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="开机自动启动"
+                           FontSize="13.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="登录 Windows 后静默驻留系统托盘"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1"
+                            Classes="setting-toggle"
+                            IsChecked="{Binding AutoStart}" />
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0" />
+
+            <Grid ColumnDefinitions="*,Auto" Margin="16,11">
+              <StackPanel Grid.Column="0" Spacing="3" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <TextBlock Text="搜索本地文件"
+                             FontSize="13.5"
+                             FontWeight="Medium"
+                             Foreground="{DynamicResource TextPrimaryBrush}"
+                             VerticalAlignment="Center" />
+                  <Border Classes="status-pill"
+                          Classes.ok="{Binding IsEverythingRunning}"
+                          Padding="6,1.5">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                      <Ellipse Classes="status-dot" Width="5" Height="5" VerticalAlignment="Center" />
+                      <TextBlock Text="{Binding EverythingBadgeText}" FontSize="10.5" FontWeight="Medium" />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding EverythingStatus}"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextWrapping="Wrap" />
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1"
+                            Classes="setting-toggle"
+                            IsChecked="{Binding SearchFiles}" />
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0" />
+
+            <Grid ColumnDefinitions="*,Auto" Margin="16,11">
+              <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="显示最近使用的文件"
+                           FontSize="13.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="搜索框为空时展示近期打开的文档记录"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1"
+                            Classes="setting-toggle"
+                            IsChecked="{Binding ShowRecent}" />
+            </Grid>
+
+            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="16,0" />
+
+            <Grid ColumnDefinitions="*,Auto" Margin="16,11">
+              <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                <TextBlock Text="清除常用与最近记录"
+                           FontSize="13.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="清空主搜索面板中的常用应用计数与最近文档历史"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           IsVisible="{Binding !HasClearHistoryMessage}" />
+                <TextBlock Text="{Binding ClearHistoryMessage}"
+                           FontSize="11.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource StatusOkBrush}"
+                           IsVisible="{Binding HasClearHistoryMessage}" />
+              </StackPanel>
+              <Button Grid.Column="1"
+                      Classes="secondary"
+                      Margin="12,0,0,0"
+                      Padding="12,6"
+                      FontSize="12"
+                      Content="一键清除"
+                      Click="OnClearHistoryClick" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- GitHub Releases Auto-Update card -->
+        <Border Classes="settings-card" Padding="15">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Path Data="M12,3 V15 M7.5,10.5 L12,15 L16.5,10.5 M5,19 H19"
+                      Width="15"
+                      Height="15"
+                      Stretch="Uniform"
+                      Stroke="{DynamicResource AccentBrush}"
+                      StrokeThickness="1.9"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="软件更新（GitHub Releases）"
+                           FontSize="13.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+
+              <Button Grid.Column="1"
+                      Classes="secondary"
+                      Padding="11,5"
+                      FontSize="12"
+                      Content="{Binding CheckUpdateButtonText}"
+                      IsEnabled="{Binding CanCheckUpdate}"
+                      Click="OnCheckUpdateClick" />
+            </Grid>
+
+            <TextBlock Classes="update-status"
+                       Classes.available="{Binding HasUpdateAvailable}"
+                       Classes.error="{Binding IsUpdateError}"
+                       Text="{Binding UpdateStatusText}"
+                       FontSize="12"
+                       TextWrapping="Wrap" />
+
+            <!-- Optional release notes preview -->
+            <Border Background="{DynamicResource SearchWellBackgroundBrush}"
+                    BorderBrush="{DynamicResource DividerBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="10,8"
+                    IsVisible="{Binding HasUpdateNotes}">
+              <TextBlock Text="{Binding UpdateNotes}"
+                         FontSize="11.5"
+                         LineHeight="17"
+                         Foreground="{DynamicResource TextSecondaryBrush}"
+                         TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Download progress bar -->
+            <ProgressBar Minimum="0"
+                         Maximum="1"
+                         Height="5"
+                         CornerRadius="3"
+                         Value="{Binding DownloadProgress}"
+                         Foreground="{DynamicResource AccentBrush}"
+                         Background="{DynamicResource DividerBrush}"
+                         IsVisible="{Binding IsDownloadingUpdate}" />
+
+            <!-- Install / Releases page actions when a newer version is available -->
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8"
+                        IsVisible="{Binding HasUpdateAvailable}">
+              <Button Classes="primary"
+                      Padding="14,6"
+                      FontSize="12"
+                      Content="{Binding InstallButtonText}"
+                      IsEnabled="{Binding CanDownloadUpdate}"
+                      Click="OnInstallUpdateClick" />
+              <Button Classes="secondary"
+                      Padding="12,6"
+                      FontSize="12"
+                      Content="查看发布页"
+                      Click="OnOpenReleasesClick" />
+            </StackPanel>
+
+            <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,2,0,0" />
+
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0" Spacing="1" VerticalAlignment="Center">
+                <TextBlock Text="自动检查新版本"
+                           FontSize="13"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="每天后台静默检测一次，免管理员权限静默升级（MIT 开源）"
+                           FontSize="11"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1"
+                            Classes="setting-toggle"
+                            IsChecked="{Binding AutoCheckUpdates}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Pinned bottom action bar -->
+    <Border Grid.Row="3"
+            BorderBrush="{DynamicResource DividerBrush}"
+            BorderThickness="0,1,0,0"
+            Padding="22,12,22,16">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <Button Grid.Column="0"
+                Classes="ghost"
+                Margin="-10,0,0,0"
+                Content="恢复默认"
+                Click="OnResetClick" />
+        <Button Grid.Column="2"
+                Classes="secondary"
+                Content="取消"
+                Margin="0,0,10,0"
+                MinWidth="74"
+                HorizontalContentAlignment="Center"
+                Click="OnCancelClick" />
+        <Button Grid.Column="3"
+                Classes="primary"
+                Content="保存"
+                MinWidth="82"
+                HorizontalContentAlignment="Center"
+                Click="OnSaveClick" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

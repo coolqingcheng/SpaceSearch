@@ -1,0 +1,751 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SpaceSearch.App.ViewModels"
+        xmlns:controls="using:SpaceSearch.App.Controls"
+        x:Class="SpaceSearch.App.MainWindow"
+        x:DataType="vm:SearchViewModel"
+        Title="SpaceSearch"
+        Icon="avares://SpaceSearch/Assets/SpaceSearch.ico"
+        Width="720"
+        MinHeight="118"
+        MaxHeight="632"
+        SizeToContent="Height"
+        WindowStartupLocation="Manual"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowDecorations="None"
+        Topmost="True"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        Focusable="True">
+
+  <Window.Styles>
+    <!-- Sculpted inner search input well with layered surface and focus glow -->
+    <Style Selector="Border#SearchInputWell">
+      <Setter Property="Background" Value="{DynamicResource SearchWellBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchWellBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.14" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border#SearchInputWell:pointerover">
+      <Setter Property="Background" Value="{DynamicResource SearchWellHoverBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchWellHoverBorderBrush}" />
+    </Style>
+    <Style Selector="Border#SearchInputWell:focus-within">
+      <Setter Property="Background" Value="{DynamicResource SearchWellFocusedBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SearchWellFocusedBorderBrush}" />
+    </Style>
+
+    <!-- Magnifying glass icon illuminates softly when input is focused -->
+    <Style Selector="Path.search-icon">
+      <Setter Property="Stroke" Value="{DynamicResource SearchIconBrush}" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Stroke" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border#SearchInputWell:focus-within Path.search-icon">
+      <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+    </Style>
+
+    <!-- Subtle top drag pill grip -->
+    <Style Selector="Border#DragHandleStrip Border.drag-pill">
+      <Setter Property="Background" Value="{DynamicResource DragGripBrush}" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.14" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border#DragHandleStrip:pointerover Border.drag-pill">
+      <Setter Property="Background" Value="{DynamicResource DragGripHoverBrush}" />
+    </Style>
+
+    <!-- Completely transparent, borderless inner TextBox so SearchInputWell controls all surface color -->
+    <Style Selector="TextBox#SearchBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="FontSize" Value="16.5" />
+      <Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+      <Setter Property="CaretBrush" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="SelectionBrush" Value="{DynamicResource TextSelectionBrush}" />
+      <Setter Property="SelectionForegroundBrush" Value="{DynamicResource TextSelectionForegroundBrush}" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox#SearchBox /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="TextBox#SearchBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="TextBox#SearchBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="TextBox#SearchBox /template/ TextBlock#PART_Watermark">
+      <Setter Property="Foreground" Value="{DynamicResource PlaceholderBrush}" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+
+    <!-- Result row interactive states -->
+    <Style Selector="Border.result-row">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Margin" Value="10,1.5" />
+      <Setter Property="Padding" Value="8,8,12,8" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.10" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.10" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.result-row:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
+    </Style>
+    <Style Selector="Border.result-row.selected">
+      <Setter Property="Background" Value="{DynamicResource RowSelectedBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource RowSelectedBorderBrush}" />
+    </Style>
+    <Style Selector="Border.result-row.selected:pointerover">
+      <Setter Property="Background" Value="{DynamicResource RowSelectedBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource RowSelectedBorderBrush}" />
+    </Style>
+
+    <!-- Left accent indicator bar on selected row -->
+    <Style Selector="Border.accent-bar">
+      <Setter Property="Background" Value="{DynamicResource RowSelectedAccentBarBrush}" />
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.result-row.selected Border.accent-bar">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+
+    <!-- Per-row hover remove button (Frequent / Recent) -->
+    <Style Selector="Button.row-remove-btn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.10" />
+          <BrushTransition Property="Background" Duration="0:0:0.10" />
+          <BrushTransition Property="Foreground" Duration="0:0:0.10" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.result-row:pointerover Button.row-remove-btn">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Button.row-remove-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconButtonHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Section header subtle clear trigger & inline confirm actions -->
+    <Style Selector="Button.section-clear-btn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="6,1" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.section-clear-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconButtonHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+
+    <Style Selector="Button.inline-confirm-btn">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="#FFFFFFFF" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Padding" Value="7,1.5" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.inline-confirm-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+      <Setter Property="Foreground" Value="#FFFFFFFF" />
+    </Style>
+
+    <Style Selector="Button.inline-cancel-btn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SecondaryButtonBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Padding" Value="6,1" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.inline-cancel-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconButtonHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Footer undo button -->
+    <Style Selector="Button.undo-pill">
+      <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource RowSelectedBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource HighlightTextBrush}" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="8,2" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.undo-pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="Foreground" Value="#FFFFFFFF" />
+    </Style>
+
+    <!-- Plan A: compact footer Everything offline status pill -->
+    <Style Selector="Button.ev-pill">
+      <Setter Property="Background" Value="{DynamicResource StatusWarnSoftBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NoticeBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="8,2.5" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.ev-pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource NoticeBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource NoticeIconBrush}" />
+    </Style>
+
+    <!-- Slim unobtrusive ScrollBar -->
+    <Style Selector="ScrollViewer#ResultsScrollViewer ScrollBar:vertical">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="MinWidth" Value="6" />
+      <Setter Property="Margin" Value="0,4,3,4" />
+    </Style>
+    <Style Selector="ScrollViewer#ResultsScrollViewer ScrollBar /template/ Thumb">
+      <Setter Property="Background" Value="{DynamicResource ScrollThumbBrush}" />
+      <Setter Property="CornerRadius" Value="3" />
+    </Style>
+    <Style Selector="ScrollViewer#ResultsScrollViewer ScrollBar /template/ Thumb:pointerover">
+      <Setter Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}" />
+    </Style>
+  </Window.Styles>
+
+  <!-- Outer shadow wrapper with generous margin so DropShadowEffect never clips -->
+  <Border Name="PanelChrome"
+          Margin="24,14,24,34"
+          CornerRadius="16"
+          Background="{DynamicResource PanelBackgroundBrush}"
+          BorderBrush="{DynamicResource PanelBorderBrush}"
+          BorderThickness="1"
+          PointerPressed="OnChromePointerPressed">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="28" OffsetX="0" OffsetY="10" Opacity="0.46" Color="#000000" />
+    </Border.Effect>
+
+    <!-- Clipped inner surface so dividers & footer obey rounded corners -->
+    <Border CornerRadius="15" ClipToBounds="True">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+        <!-- Delicate top specular glass highlight -->
+        <Border Grid.Row="0" Grid.RowSpan="5"
+                VerticalAlignment="Top"
+                Height="1"
+                Background="{DynamicResource PanelTopHighlightBrush}"
+                IsHitTestVisible="False" />
+
+        <!-- Top subtle drag bar (single drag moves window, double click re-centers) -->
+        <Border Grid.Row="0"
+                Name="DragHandleStrip"
+                Height="16"
+                Background="Transparent"
+                Cursor="SizeAll"
+                ToolTip.Tip="按住拖动窗口，双击居中"
+                PointerPressed="OnDragStripPointerPressed">
+          <Border Classes="drag-pill"
+                  Width="38"
+                  Height="3.5"
+                  CornerRadius="2"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Margin="0,4,0,0" />
+        </Border>
+
+        <!-- Warning notice banner (e.g. hotkey conflict) -->
+        <Border Grid.Row="1"
+                IsVisible="{Binding HasNotice}"
+                Background="{DynamicResource NoticeBackgroundBrush}"
+                BorderBrush="{DynamicResource NoticeBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Margin="14,2,14,8"
+                Padding="12,9">
+          <Grid ColumnDefinitions="Auto,*">
+            <Path Grid.Column="0"
+                  Data="M12,3 L22,20 H2 Z M12,9.5 V14 M12,17.2 V17.4"
+                  Width="15"
+                  Height="15"
+                  Stretch="Uniform"
+                  Stroke="{DynamicResource NoticeIconBrush}"
+                  StrokeThickness="2"
+                  StrokeLineCap="Round"
+                  StrokeJoin="Round"
+                  VerticalAlignment="Center"
+                  Margin="0,0,10,0" />
+            <TextBlock Grid.Column="1"
+                       Text="{Binding Notice}"
+                       FontSize="12"
+                       LineHeight="17"
+                       Foreground="{DynamicResource NoticeTextBrush}"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+
+        <!-- Search header bar with sculpted input well -->
+        <Grid Grid.Row="2"
+              Margin="14,2,14,13"
+              ColumnDefinitions="*,Auto"
+              Background="Transparent">
+          <Border Grid.Column="0"
+                  Name="SearchInputWell"
+                  Height="46"
+                  Padding="14,0,8,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <!-- Vector magnifying glass (also acts as a drag handle) -->
+              <Border Grid.Column="0"
+                      Background="Transparent"
+                      Cursor="SizeAll"
+                      Padding="0,8,10,8"
+                      ToolTip.Tip="按住拖动窗口"
+                      PointerPressed="OnDragStripPointerPressed">
+                <Path Classes="search-icon"
+                      Data="M10.5,3 A7.5,7.5 0 1,0 10.5,18 A7.5,7.5 0 1,0 10.5,3 Z M16.1,16.1 L21,21"
+                      Width="18"
+                      Height="18"
+                      Stretch="Uniform"
+                      StrokeThickness="2"
+                      StrokeLineCap="Round"
+                      StrokeJoin="Round"
+                      VerticalAlignment="Center" />
+              </Border>
+
+              <!-- Borderless transparent input inside the styled well -->
+              <TextBox Grid.Column="1"
+                       Name="SearchBox"
+                       Margin="2,0,6,0"
+                       Text="{Binding Query}"
+                       PlaceholderText="搜索应用、文件或输入拼音…"
+                       VerticalAlignment="Center"
+                       KeyDown="OnSearchKeyDown">
+                <TextBox.Resources>
+                  <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+                  <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                  <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                  <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+                  <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+                  <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+                  <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+                  <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                </TextBox.Resources>
+              </TextBox>
+
+              <!-- Clear query button -->
+              <Button Grid.Column="2"
+                      Classes="icon-btn"
+                      IsVisible="{Binding HasQuery}"
+                      Width="28"
+                      Height="28"
+                      CornerRadius="8"
+                      ToolTip.Tip="清空搜索"
+                      Click="OnClearClick">
+                <Path Data="M6,6 L18,18 M18,6 L6,18"
+                      Width="11"
+                      Height="11"
+                      Stretch="Uniform"
+                      Stroke="{Binding $parent[Button].Foreground}"
+                      StrokeThickness="2.2"
+                      StrokeLineCap="Round" />
+              </Button>
+            </Grid>
+          </Border>
+
+          <!-- Quick settings trigger (with subtle dot when an update is available) -->
+          <Button Grid.Column="1"
+                  Classes="icon-btn"
+                  Width="36"
+                  Height="36"
+                  CornerRadius="10"
+                  Margin="8,0,0,0"
+                  VerticalAlignment="Center"
+                  ToolTip.Tip="{Binding SettingsTooltip}"
+                  Click="OnSettingsClick">
+            <Panel Width="22" Height="22">
+              <Path Data="M12,8.5 A3.5,3.5 0 1,0 12,15.5 A3.5,3.5 0 1,0 12,8.5 Z M19.4,15 A1.65,1.65 0 0,0 19.73,16.82 L19.79,16.88 A2,2 0 1,1 16.96,19.71 L16.9,19.65 A1.65,1.65 0 0,0 15.08,19.32 A1.65,1.65 0 0,0 14.08,20.83 V21 A2,2 0 1,1 10.08,21 V20.91 A1.65,1.65 0 0,0 9,19.4 A1.65,1.65 0 0,0 7.18,19.73 L7.12,19.79 A2,2 0 1,1 4.29,16.96 L4.35,16.9 A1.65,1.65 0 0,0 4.68,15.08 A1.65,1.65 0 0,0 3.17,14.08 H3 A2,2 0 1,1 3,10.08 H3.09 A1.65,1.65 0 0,0 4.6,9 A1.65,1.65 0 0,0 4.27,7.18 L4.21,7.12 A2,2 0 1,1 7.04,4.29 L7.1,4.35 A1.65,1.65 0 0,0 8.92,4.68 H9 A1.65,1.65 0 0,0 10,3.17 V3 A2,2 0 1,1 14,3 V3.09 A1.65,1.65 0 0,0 15,4.6 A1.65,1.65 0 0,0 16.82,4.27 L16.88,4.21 A2,2 0 1,1 19.71,7.04 L19.65,7.1 A1.65,1.65 0 0,0 19.32,8.92 V9 A1.65,1.65 0 0,0 20.83,10 H21 A2,2 0 1,1 21,14 H20.91 A1.65,1.65 0 0,0 19.4,15 Z"
+                    Width="17"
+                    Height="17"
+                    Stretch="Uniform"
+                    Stroke="{Binding $parent[Button].Foreground}"
+                    StrokeThickness="1.7"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center" />
+              <Ellipse Width="7"
+                       Height="7"
+                       Fill="{DynamicResource AccentBrush}"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Top"
+                       IsVisible="{Binding HasUpdateAvailable}" />
+            </Panel>
+          </Button>
+        </Grid>
+
+        <!-- Results & empty-state body -->
+        <Border Grid.Row="3"
+                IsVisible="{Binding ShowBody}"
+                BorderBrush="{DynamicResource DividerBrush}"
+                BorderThickness="0,1,0,0">
+          <Panel>
+            <!-- Grouped search results -->
+            <ScrollViewer Name="ResultsScrollViewer"
+                          IsVisible="{Binding HasResults}"
+                          MaxHeight="412"
+                          Padding="0,4,0,8"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding Sections}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:SectionViewModel">
+                    <StackPanel>
+                      <!-- Section header with subtle inline clear & confirm for Frequent / Recent -->
+                      <Grid Margin="18,10,14,5" ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding Title}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   LetterSpacing="0.4"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   VerticalAlignment="Center" />
+
+                        <Panel Grid.Column="1"
+                               IsVisible="{Binding CanClear}"
+                               VerticalAlignment="Center">
+                          <Button Classes="section-clear-btn"
+                                  IsVisible="{Binding !IsConfirmingClear}"
+                                  Content="清空"
+                                  Click="OnSectionClearClick" />
+
+                          <StackPanel Orientation="Horizontal"
+                                      Spacing="6"
+                                      IsVisible="{Binding IsConfirmingClear}"
+                                      VerticalAlignment="Center">
+                            <TextBlock Text="确认清空？"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       VerticalAlignment="Center" />
+                            <Button Classes="inline-confirm-btn"
+                                    Content="确定"
+                                    Click="OnSectionConfirmClearClick" />
+                            <Button Classes="inline-cancel-btn"
+                                    Content="取消"
+                                    Click="OnSectionCancelClearClick" />
+                          </StackPanel>
+                        </Panel>
+                      </Grid>
+
+                      <ItemsControl ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="vm:RowViewModel">
+                            <Border Classes="result-row"
+                                    Classes.selected="{Binding IsSelected}"
+                                    PointerPressed="OnRowPressed">
+                              <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                                <!-- Selected left accent pill -->
+                                <Border Grid.Column="0"
+                                        Classes="accent-bar"
+                                        Width="3"
+                                        Height="20"
+                                        CornerRadius="1.5"
+                                        Margin="0,0,9,0"
+                                        VerticalAlignment="Center" />
+
+                                <!-- Icon slot with subtle surface & clean vector fallback -->
+                                <Border Grid.Column="1"
+                                        Width="34"
+                                        Height="34"
+                                        CornerRadius="8"
+                                        Background="{DynamicResource IconSlotBackgroundBrush}"
+                                        BorderBrush="{DynamicResource IconSlotBorderBrush}"
+                                        BorderThickness="1"
+                                        VerticalAlignment="Center">
+                                  <Panel>
+                                    <Image Source="{Binding Icon}"
+                                           IsVisible="{Binding HasIcon}"
+                                           Width="22"
+                                           Height="22"
+                                           Stretch="Uniform"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                                    <Path Data="{Binding FallbackIconData}"
+                                          IsVisible="{Binding ShowFallbackIcon}"
+                                          Width="15"
+                                          Height="15"
+                                          Stretch="Uniform"
+                                          Stroke="{DynamicResource IconFallbackBrush}"
+                                          StrokeThickness="1.8"
+                                          StrokeLineCap="Round"
+                                          StrokeJoin="Round"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                                  </Panel>
+                                </Border>
+
+                                <!-- Title + subtitle -->
+                                <StackPanel Grid.Column="2"
+                                            Margin="12,0,12,0"
+                                            Spacing="2"
+                                            VerticalAlignment="Center">
+                                  <controls:HighlightTextBlock SourceText="{Binding Title}"
+                                                               Highlights="{Binding MatchPositions}"
+                                                               HighlightBrush="{DynamicResource HighlightTextBrush}"
+                                                               FontSize="13.5"
+                                                               FontWeight="Medium"
+                                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                                               TextTrimming="CharacterEllipsis" />
+                                  <TextBlock Text="{Binding Subtitle}"
+                                             IsVisible="{Binding HasSubtitle}"
+                                             FontSize="11.5"
+                                             Foreground="{DynamicResource TextSecondaryBrush}"
+                                             TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+
+                                <!-- Hover single-row remove + category pill + selected Enter hint -->
+                                <StackPanel Grid.Column="3"
+                                            Orientation="Horizontal"
+                                            Spacing="6"
+                                            VerticalAlignment="Center">
+                                  <Button Classes="row-remove-btn"
+                                          IsVisible="{Binding CanRemove}"
+                                          Width="24"
+                                          Height="24"
+                                          ToolTip.Tip="{Binding RemoveTooltip}"
+                                          Click="OnRowRemoveClick">
+                                    <Path Data="M6,6 L18,18 M18,6 L6,18"
+                                          Width="10"
+                                          Height="10"
+                                          Stretch="Uniform"
+                                          Stroke="{Binding $parent[Button].Foreground}"
+                                          StrokeThickness="2.1"
+                                          StrokeLineCap="Round" />
+                                  </Button>
+
+                                  <Border IsVisible="{Binding HasKindText}"
+                                          Background="{DynamicResource BadgeBackgroundBrush}"
+                                          BorderBrush="{DynamicResource BadgeBorderBrush}"
+                                          BorderThickness="1"
+                                          CornerRadius="5"
+                                          Padding="7,2"
+                                          VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding KindText}"
+                                               FontSize="10.5"
+                                               FontWeight="Medium"
+                                               Foreground="{DynamicResource BadgeForegroundBrush}" />
+                                  </Border>
+
+                                  <Border Classes="keycap"
+                                          IsVisible="{Binding IsSelected}"
+                                          Padding="6,2">
+                                    <TextBlock Text="↵" />
+                                  </Border>
+                                </StackPanel>
+                              </Grid>
+                            </Border>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Empty state (includes Plan C inline Everything launch guidance when offline) -->
+            <StackPanel IsVisible="{Binding ShowEmptyState}"
+                        HorizontalAlignment="Center"
+                        Margin="24,26,24,28"
+                        Spacing="8">
+              <Border Width="44"
+                      Height="44"
+                      CornerRadius="22"
+                      Background="{DynamicResource IconSlotBackgroundBrush}"
+                      BorderBrush="{DynamicResource IconSlotBorderBrush}"
+                      BorderThickness="1"
+                      HorizontalAlignment="Center">
+                <Path Data="M10.5,3 A7.5,7.5 0 1,0 10.5,18 A7.5,7.5 0 1,0 10.5,3 Z M16.1,16.1 L21,21"
+                      Width="18"
+                      Height="18"
+                      Stretch="Uniform"
+                      Stroke="{DynamicResource TextMutedBrush}"
+                      StrokeThickness="1.8"
+                      StrokeLineCap="Round"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="未找到匹配的结果"
+                         FontSize="13.5"
+                         FontWeight="Medium"
+                         Foreground="{DynamicResource TextPrimaryBrush}"
+                         HorizontalAlignment="Center" />
+              <TextBlock Text="{Binding EmptyHint}"
+                         FontSize="11.5"
+                         MaxWidth="440"
+                         TextWrapping="Wrap"
+                         TextAlignment="Center"
+                         Foreground="{DynamicResource TextSecondaryBrush}"
+                         HorizontalAlignment="Center" />
+
+              <!-- Plan C action row when Everything is not running -->
+              <StackPanel Orientation="Horizontal"
+                          Spacing="8"
+                          Margin="0,6,0,0"
+                          HorizontalAlignment="Center"
+                          IsVisible="{Binding ShowEverythingEmptyCta}">
+                <Button Classes="primary"
+                        Content="{Binding EverythingCtaButtonText}"
+                        IsEnabled="{Binding !IsStartingEverything}"
+                        Padding="14,6"
+                        FontSize="12"
+                        Click="OnLaunchEverythingClick" />
+                <Button Classes="secondary"
+                        Content="打开设置"
+                        Padding="12,6"
+                        FontSize="12"
+                        Click="OnSettingsClick" />
+              </StackPanel>
+            </StackPanel>
+          </Panel>
+        </Border>
+
+        <!-- Compact footer: Undo toast OR Status + Plan A Everything pill + keyboard legend -->
+        <Border Grid.Row="4"
+                IsVisible="{Binding ShowFooter}"
+                Background="{DynamicResource FooterBackgroundBrush}"
+                BorderBrush="{DynamicResource DividerBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="18,7,16,7">
+          <Grid ColumnDefinitions="*,Auto">
+            <Panel Grid.Column="0" VerticalAlignment="Center">
+              <!-- Transient undo / feedback toast -->
+              <StackPanel Orientation="Horizontal"
+                          Spacing="8"
+                          IsVisible="{Binding HasToast}"
+                          VerticalAlignment="Center">
+                <TextBlock Text="{Binding ToastMessage}"
+                           FontSize="11.5"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           VerticalAlignment="Center" />
+                <Button Classes="undo-pill"
+                        IsVisible="{Binding CanUndo}"
+                        Content="撤销"
+                        Click="OnUndoClick" />
+              </StackPanel>
+
+              <!-- Normal status + Plan A subtle Everything offline pill -->
+              <StackPanel Orientation="Horizontal"
+                          Spacing="8"
+                          IsVisible="{Binding !HasToast}"
+                          VerticalAlignment="Center">
+                <TextBlock Text="{Binding Status}"
+                           IsVisible="{Binding HasResults}"
+                           FontSize="11"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           VerticalAlignment="Center" />
+
+                <Border Width="1"
+                        Height="11"
+                        Background="{DynamicResource DividerBrush}"
+                        IsVisible="{Binding ShowEverythingDivider}"
+                        VerticalAlignment="Center" />
+
+                <Button Classes="ev-pill"
+                        IsVisible="{Binding ShowEverythingPill}"
+                        IsEnabled="{Binding !IsStartingEverything}"
+                        ToolTip.Tip="点击自动启动本地 Everything 并开启全盘文件搜索"
+                        Click="OnLaunchEverythingClick">
+                  <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <Ellipse Width="6"
+                             Height="6"
+                             Fill="{DynamicResource StatusWarnBrush}"
+                             VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding EverythingPillText}"
+                               FontSize="11"
+                               FontWeight="Medium"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </Panel>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        Spacing="12"
+                        VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <Border Classes="keycap"><TextBlock Text="↑" /></Border>
+                <Border Classes="keycap"><TextBlock Text="↓" /></Border>
+                <TextBlock Text="选择" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="2,0,0,0" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <Border Classes="keycap"><TextBlock Text="↵" /></Border>
+                <TextBlock Text="打开" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="2,0,0,0" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <Border Classes="keycap"><TextBlock Text="Esc" /></Border>
+                <TextBlock Text="关闭" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="2,0,0,0" />
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </Border>
+</Window>

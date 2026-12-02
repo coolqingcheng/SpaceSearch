@@ -1,0 +1,218 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SpaceSearch.App.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="AppFontFamily">Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+      <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
+
+      <!-- Default theme tokens (Warm Orange Dark; updated live by ThemeCatalog.Apply) -->
+      <LinearGradientBrush x:Key="PanelBackgroundBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FA1D1916" />
+        <GradientStop Offset="1" Color="#FA151210" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="PanelBorderBrush" Color="#29FFFFFF" />
+      <SolidColorBrush x:Key="PanelTopHighlightBrush" Color="#24FFFFFF" />
+      <SolidColorBrush x:Key="SettingsBackgroundBrush" Color="#FF151210" />
+      <SolidColorBrush x:Key="FooterBackgroundBrush" Color="#0CFFFFFF" />
+
+      <SolidColorBrush x:Key="SurfaceCardBrush" Color="#0DFFFFFF" />
+      <SolidColorBrush x:Key="SurfaceCardBorderBrush" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="InputSurfaceBrush" Color="#FF26211D" />
+      <SolidColorBrush x:Key="InputBorderBrush" Color="#2CFFFFFF" />
+      <SolidColorBrush x:Key="SearchWellBackgroundBrush" Color="#FF26211D" />
+      <SolidColorBrush x:Key="SearchWellHoverBackgroundBrush" Color="#FF2D2722" />
+      <SolidColorBrush x:Key="SearchWellFocusedBackgroundBrush" Color="#FF2A231D" />
+      <SolidColorBrush x:Key="SearchWellBorderBrush" Color="#26FFFFFF" />
+      <SolidColorBrush x:Key="SearchWellHoverBorderBrush" Color="#3DFFFFFF" />
+      <SolidColorBrush x:Key="SearchWellFocusedBorderBrush" Color="#AAF97316" />
+      <SolidColorBrush x:Key="DragGripBrush" Color="#30FFFFFF" />
+      <SolidColorBrush x:Key="DragGripHoverBrush" Color="#66FFFFFF" />
+      <SolidColorBrush x:Key="DividerBrush" Color="#16FFFFFF" />
+
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FAF6F2" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B0A499" />
+      <SolidColorBrush x:Key="TextMutedBrush" Color="#7F746A" />
+      <SolidColorBrush x:Key="PlaceholderBrush" Color="#8F8378" />
+      <SolidColorBrush x:Key="SearchIconBrush" Color="#A6998D" />
+      <SolidColorBrush x:Key="TextSelectionBrush" Color="#55F97316" />
+      <SolidColorBrush x:Key="TextSelectionForegroundBrush" Color="#FFFFFFFF" />
+
+      <SolidColorBrush x:Key="AccentBrush" Color="#F97316" />
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#FB8C36" />
+      <SolidColorBrush x:Key="AccentPressedBrush" Color="#EA580C" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#26F97316" />
+      <SolidColorBrush x:Key="HighlightTextBrush" Color="#FFA95E" />
+
+      <SolidColorBrush x:Key="RowHoverBrush" Color="#0FFFFFFF" />
+      <LinearGradientBrush x:Key="RowSelectedBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#30F97316" />
+        <GradientStop Offset="1" Color="#18F97316" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="RowSelectedBorderBrush" Color="#5CFB923C" />
+      <SolidColorBrush x:Key="RowSelectedAccentBarBrush" Color="#FB923C" />
+
+      <SolidColorBrush x:Key="IconSlotBackgroundBrush" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="IconSlotBorderBrush" Color="#16FFFFFF" />
+      <SolidColorBrush x:Key="IconFallbackBrush" Color="#B0A499" />
+
+      <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="BadgeBorderBrush" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#B0A499" />
+
+      <SolidColorBrush x:Key="KeycapBackgroundBrush" Color="#17FFFFFF" />
+      <SolidColorBrush x:Key="KeycapBorderBrush" Color="#28FFFFFF" />
+      <SolidColorBrush x:Key="KeycapForegroundBrush" Color="#C2B8AE" />
+
+      <SolidColorBrush x:Key="IconButtonHoverBrush" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="IconButtonPressedBrush" Color="#26FFFFFF" />
+
+      <SolidColorBrush x:Key="SecondaryButtonBackgroundBrush" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="SecondaryButtonHoverBrush" Color="#20FFFFFF" />
+      <SolidColorBrush x:Key="SecondaryButtonPressedBrush" Color="#2BFFFFFF" />
+      <SolidColorBrush x:Key="SecondaryButtonBorderBrush" Color="#24FFFFFF" />
+
+      <SolidColorBrush x:Key="NoticeBackgroundBrush" Color="#26F59E0B" />
+      <SolidColorBrush x:Key="NoticeBorderBrush" Color="#4DF59E0B" />
+      <SolidColorBrush x:Key="NoticeIconBrush" Color="#FBBF24" />
+      <SolidColorBrush x:Key="NoticeTextBrush" Color="#FEF3C7" />
+
+      <SolidColorBrush x:Key="ErrorBackgroundBrush" Color="#24EF4444" />
+      <SolidColorBrush x:Key="ErrorBorderBrush" Color="#4DEF4444" />
+      <SolidColorBrush x:Key="ErrorTextBrush" Color="#FCA5A5" />
+
+      <SolidColorBrush x:Key="StatusOkBrush" Color="#34D399" />
+      <SolidColorBrush x:Key="StatusOkSoftBrush" Color="#1E34D399" />
+      <SolidColorBrush x:Key="StatusWarnBrush" Color="#FBBF24" />
+      <SolidColorBrush x:Key="StatusWarnSoftBrush" Color="#1EFBBF24" />
+      <SolidColorBrush x:Key="StatusErrorBrush" Color="#F87171" />
+      <SolidColorBrush x:Key="StatusErrorSoftBrush" Color="#1EF87171" />
+
+      <SolidColorBrush x:Key="ScrollThumbBrush" Color="#2EFFFFFF" />
+      <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#4DFFFFFF" />
+
+      <Color x:Key="SystemAccentColor">#F97316</Color>
+      <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#F97316" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#FB8C36" />
+      <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#EA580C" />
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- Global typography -->
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource AppFontFamily}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Subtle circular icon button -->
+    <Style Selector="Button.icon-btn">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.12" />
+          <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button.icon-btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconButtonHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.icon-btn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconButtonPressedBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Secondary button -->
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="{DynamicResource SecondaryButtonBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SecondaryButtonBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SecondaryButtonHoverBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SecondaryButtonBorderBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SecondaryButtonPressedBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SecondaryButtonBorderBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Ghost button -->
+    <Style Selector="Button.ghost">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="10,7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconButtonHoverBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="Button.ghost:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource IconButtonPressedBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <!-- Primary accent button -->
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="#FFFFFFFF" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="18,7" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentHoverBrush}" />
+      <Setter Property="Foreground" Value="#FFFFFFFF" />
+    </Style>
+    <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+      <Setter Property="Foreground" Value="#FFFFFFFF" />
+    </Style>
+
+    <!-- Keyboard hint keycap -->
+    <Style Selector="Border.keycap">
+      <Setter Property="Background" Value="{DynamicResource KeycapBackgroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource KeycapBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="Padding" Value="5,1.5" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.keycap TextBlock">
+      <Setter Property="FontSize" Value="10.5" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="{DynamicResource KeycapForegroundBrush}" />
+    </Style>
+  </Application.Styles>
+</Application>

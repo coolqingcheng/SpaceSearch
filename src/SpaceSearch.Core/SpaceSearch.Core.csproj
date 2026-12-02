@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SpaceSearch.Core.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\pinyin.bin" LogicalName="SpaceSearch.Core.Resources.pinyin.bin" />
+    <EmbeddedResource Include="Resources\Everything64.dll" LogicalName="SpaceSearch.Core.Resources.Everything64.dll" />
+  </ItemGroup>
+</Project>
+

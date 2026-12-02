@@ -1,0 +1,15 @@
+bin/
+obj/
+artifacts/
+tools/dl/
+*.user
+.vs/
+
+# local probe output & scratch scripts
+*.log
+*.err
+*.png
+!docs/*.png
+!src/SpaceSearch.App/Assets/SpaceSearch-logo.png
+tools/WinShot.ps1
+tools/patch.ps1
